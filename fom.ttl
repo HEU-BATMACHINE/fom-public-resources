@@ -1,4 +1,5 @@
 @prefix : <https://w3id.org/fom/public/ontology#> .
+@prefix fom: <https://w3id.org/fom/public/ontology#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xml: <http://www.w3.org/XML/1998/namespace> .
@@ -7,23 +8,41 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
 @base <https://w3id.org/fom/public/ontology#> .
 
 <https://w3id.org/fom/public/ontology> rdf:type owl:Ontology ;
                                         owl:imports <https://w3id.org/emmo/1.0.0-beta7/disciplines/prefixedunits> ,
                                                     <https://w3id.org/emmo/domain/electrochemistry/0.12.1-beta/electrochemistry> ;
+                                        owl:versionIRI <https://w3id.org/fom/public/ontology/0.1.0> ;
+                                        owl:versionInfo "0.1.0"@en ;
+                                        rdfs:label "Slot die coating-FOM domain ontology"@en ;
+                                        rdfs:comment "Domain ontology describing the process parameters and machine data of the FOM slot die coater used in battery electrode manufacturing. It extends EMMO and the EMMO electrochemistry domain ontology."@en ;
+                                        dcterms:title "Slot die coating-FOM domain ontology"@en ;
+                                        dcterms:description "Domain ontology describing the process parameters and machine data of the FOM slot die coater used in battery electrode manufacturing, such as coating speed, pump rates, slot die height, wet film thickness and heater set points. Each parameter is defined as an EMMO quantity with its measurement unit, so that data produced by the coater can be integrated and reasoned over together with other EMMO-based battery data."@en ;
+                                        dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+                                        dcterms:creator "Sridevi Krishnamurthi (SINTEF)"@en ,
+                                                        "Simon Clark (SINTEF)"@en ;
                                         dcterms:contributor "SINTEF"@en ,
                                                             "SINTEF Industry"@en ;
-                                        dcterms:creator "Sridevi Krishnamurthi, Simon Clark"@en ;
-                                        dcterms:title "Slot die coating-FOM domain ontology"@en ;
-                                        owl:versionInfo "0.1.0"@en .
+                                        dcterms:publisher "SINTEF"@en ;
+                                        # TODO: confirm these two dates (estimated from the GitHub repository creation and the Zenodo DOI release)
+                                        dcterms:created "2024-05-06"^^xsd:date ;
+                                        dcterms:issued "2024-05-31"^^xsd:date ;
+                                        dcterms:modified "2026-12-08"^^xsd:date ;
+                                        dcterms:bibliographicCitation "Krishnamurthi, S., Clark, S. (2024). Slot die coating-FOM domain ontology (version 0.1.0). SINTEF. https://doi.org/10.5281/zenodo.11408579"@en ;
+                                        vann:preferredNamespacePrefix "fom" ;
+                                        vann:preferredNamespaceUri <https://w3id.org/fom/public/ontology#> .
 
 #################################################################
 #    Classes
 #################################################################
 
 ###  https://w3id.org/emmo#MicroLitrePerMinute
-emmo:MicroLitrePerMinute rdf:type owl:Class .
+emmo:MicroLitrePerMinute rdf:type owl:Class ;
+                         rdfs:label "MicroLitrePerMinute"@en ;
+                         skos:prefLabel "MicroLitrePerMinute"@en ;
+                         rdfs:comment "A derived unit of volumetric flow rate equal to one microlitre (1e-9 cubic metre) per minute."@en .
 
 
 ###  https://w3id.org/fom/public/ontology#fom_1e508cee_09a1_53cd_81e0_a53df4ed4e9c
@@ -33,7 +52,9 @@ emmo:MicroLitrePerMinute rdf:type owl:Class .
                                                              owl:onProperty emmo:EMMO_bed1d005_b04e_4a90_94cf_02bc678a8569 ;
                                                              owl:someValuesFrom emmo:MilliMetre
                                                            ] ;
+                                           rdfs:label "CoatingDistance"@en ;
                                            skos:prefLabel "CoatingDistance"@en ;
+                                           rdfs:comment "The length along the substrate over which coating is applied in a slot die coating run, expressed in millimetres."@en ;
                                            emmo:EMMO_967080e5_2f42_4eb2_a3a9_c58143e835f9 "Distance coated"@en .
 
 
@@ -44,14 +65,18 @@ emmo:MicroLitrePerMinute rdf:type owl:Class .
                                                              owl:onProperty emmo:EMMO_bed1d005_b04e_4a90_94cf_02bc678a8569 ;
                                                              owl:someValuesFrom emmo:MicroLitre
                                                            ] ;
+                                           rdfs:label "CoatingPreEndStopTotal"@en ;
                                            skos:prefLabel "CoatingPreEndStopTotal"@en ;
+                                           rdfs:comment "The total volume of coating slurry dispensed by the coating pump up to the pre-end stop of a slot die coating run, expressed in microlitres."@en ;
                                            emmo:EMMO_967080e5_2f42_4eb2_a3a9_c58143e835f9 "Coating preend stop total volume"@en .
 
 
 ###  https://w3id.org/fom/public/ontology#fom_2d4ade53_afeb_53c4_b6a7_5e10f0d3f424
 :fom_2d4ade53_afeb_53c4_b6a7_5e10f0d3f424 rdf:type owl:Class ;
                                            rdfs:subClassOf emmo:EMMO_ba882f34_0d71_4e4f_9d92_0c076c633a2c ;
-                                           skos:prefLabel "CoatingNumberOfStripes"@en .
+                                           rdfs:label "CoatingNumberOfStripes"@en ;
+                                           skos:prefLabel "CoatingNumberOfStripes"@en ;
+                                           rdfs:comment "The number of separate stripes coated in parallel onto the substrate in a single slot die coating run."@en .
 
 
 ###  https://w3id.org/fom/public/ontology#fom_484cd3c8_8a6d_5633_a748_d42ee11bd0e2
@@ -61,14 +86,18 @@ emmo:MicroLitrePerMinute rdf:type owl:Class .
                                                              owl:onProperty emmo:EMMO_bed1d005_b04e_4a90_94cf_02bc678a8569 ;
                                                              owl:someValuesFrom emmo:DegreeCelsius
                                                            ] ;
+                                           rdfs:label "HeatingSyringeSetpoint"@en ;
                                            skos:prefLabel "HeatingSyringeSetpoint"@en ;
+                                           rdfs:comment "The set point temperature of the heater on the syringe that holds the coating slurry, expressed in degrees Celsius."@en ;
                                            emmo:EMMO_967080e5_2f42_4eb2_a3a9_c58143e835f9 "Heating syringe set point temperature"@en .
 
 
 ###  https://w3id.org/fom/public/ontology#fom_79415f6c_b216_5265_866f_08c1fd15fd11
 :fom_79415f6c_b216_5265_866f_08c1fd15fd11 rdf:type owl:Class ;
                                            rdfs:subClassOf emmo:EMMO_54dc83cb_06e1_4739_9e45_bc09cead7f48 ;
+                                           rdfs:label "CoatingPumpRecipeControlled"@en ;
                                            skos:prefLabel "CoatingPumpRecipeControlled"@en ;
+                                           rdfs:comment "Indicates whether the coating pump is controlled by the coating recipe rather than set manually."@en ;
                                            emmo:EMMO_967080e5_2f42_4eb2_a3a9_c58143e835f9 "recipe control of coatinging pump"@en .
 
 
@@ -79,7 +108,9 @@ emmo:MicroLitrePerMinute rdf:type owl:Class .
                                                              owl:onProperty emmo:EMMO_bed1d005_b04e_4a90_94cf_02bc678a8569 ;
                                                              owl:someValuesFrom emmo:MilliMetre
                                                            ] ;
+                                           rdfs:label "TargetSlotDieHeight"@en ;
                                            skos:prefLabel "TargetSlotDieHeight"@en ;
+                                           rdfs:comment "The target height of the slot die lips above the substrate during coating, expressed in millimetres."@en ;
                                            emmo:EMMO_967080e5_2f42_4eb2_a3a9_c58143e835f9 "Target slot die height"@en .
 
 
@@ -90,7 +121,9 @@ emmo:MicroLitrePerMinute rdf:type owl:Class .
                                                              owl:onProperty emmo:EMMO_bed1d005_b04e_4a90_94cf_02bc678a8569 ;
                                                              owl:someValuesFrom emmo:MicroLitrePerMinute
                                                            ] ;
+                                           rdfs:label "CoatingPumpRate"@en ;
                                            skos:prefLabel "CoatingPumpRate"@en ;
+                                           rdfs:comment "The volumetric flow rate at which the coating pump delivers slurry to the slot die, expressed in microlitres per minute."@en ;
                                            emmo:EMMO_967080e5_2f42_4eb2_a3a9_c58143e835f9 "rate of pumping"@en .
 
 
@@ -101,7 +134,9 @@ emmo:MicroLitrePerMinute rdf:type owl:Class .
                                                              owl:onProperty emmo:EMMO_bed1d005_b04e_4a90_94cf_02bc678a8569 ;
                                                              owl:someValuesFrom emmo:MilliMetre
                                                            ] ;
+                                           rdfs:label "CoatingSyringeDiameter"@en ;
                                            skos:prefLabel "CoatingSyringeDiameter"@en ;
+                                           rdfs:comment "The inner diameter of the syringe that feeds coating slurry to the slot die, expressed in millimetres."@en ;
                                            emmo:EMMO_967080e5_2f42_4eb2_a3a9_c58143e835f9 "Diameter of coating syringe"@en .
 
 
@@ -112,7 +147,9 @@ emmo:MicroLitrePerMinute rdf:type owl:Class .
                                                              owl:onProperty emmo:EMMO_bed1d005_b04e_4a90_94cf_02bc678a8569 ;
                                                              owl:someValuesFrom emmo:DegreeCelsius
                                                            ] ;
+                                           rdfs:label "HeatingSlotDieSetpoint"@en ;
                                            skos:prefLabel "HeatingSlotDieSetpoint"@en ;
+                                           rdfs:comment "The set point temperature of the slot die heater, expressed in degrees Celsius."@en ;
                                            emmo:EMMO_967080e5_2f42_4eb2_a3a9_c58143e835f9 "Heating slot die temperature"@en .
 
 
@@ -123,7 +160,9 @@ emmo:MicroLitrePerMinute rdf:type owl:Class .
                                                              owl:onProperty emmo:EMMO_bed1d005_b04e_4a90_94cf_02bc678a8569 ;
                                                              owl:someValuesFrom emmo:MilliMetre
                                                            ] ;
+                                           rdfs:label "CoatingStripeWidth"@en ;
                                            skos:prefLabel "CoatingStripeWidth"@en ;
+                                           rdfs:comment "The width of each coated stripe on the substrate, expressed in millimetres."@en ;
                                            emmo:EMMO_967080e5_2f42_4eb2_a3a9_c58143e835f9 "Width of coating strip"@en .
 
 
@@ -134,7 +173,9 @@ emmo:MicroLitrePerMinute rdf:type owl:Class .
                                                              owl:onProperty emmo:EMMO_bed1d005_b04e_4a90_94cf_02bc678a8569 ;
                                                              owl:someValuesFrom emmo:DegreeCelsius
                                                            ] ;
+                                           rdfs:label "HeatingBedSetpoint"@en ;
                                            skos:prefLabel "HeatingBedSetpoint"@en ;
+                                           rdfs:comment "The set point temperature of the heated bed that supports the substrate during coating, expressed in degrees Celsius."@en ;
                                            emmo:EMMO_967080e5_2f42_4eb2_a3a9_c58143e835f9 "Heating bed set point temperature"@en .
 
 
@@ -145,7 +186,9 @@ emmo:MicroLitrePerMinute rdf:type owl:Class .
                                                              owl:onProperty emmo:EMMO_bed1d005_b04e_4a90_94cf_02bc678a8569 ;
                                                              owl:someValuesFrom emmo:MicroLitrePerMinute
                                                            ] ;
+                                           rdfs:label "ContinuousCoatingPumprate"@en ;
                                            skos:prefLabel "ContinuousCoatingPumprate"@en ;
+                                           rdfs:comment "The volumetric flow rate of the coating pump during the continuous, steady-state phase of a coating run, expressed in microlitres per minute."@en ;
                                            emmo:EMMO_967080e5_2f42_4eb2_a3a9_c58143e835f9 "Continuous coating pump rate"@en .
 
 
@@ -156,7 +199,9 @@ emmo:MicroLitrePerMinute rdf:type owl:Class .
                                                              owl:onProperty emmo:EMMO_bed1d005_b04e_4a90_94cf_02bc678a8569 ;
                                                              owl:someValuesFrom emmo:MetrePerMinute
                                                            ] ;
+                                           rdfs:label "CoatingSpeed"@en ;
                                            skos:prefLabel "CoatingSpeed"@en ;
+                                           rdfs:comment "The relative speed between the slot die and the substrate during coating, expressed in metres per minute."@en ;
                                            emmo:EMMO_967080e5_2f42_4eb2_a3a9_c58143e835f9 "Speed of coating"@en .
 
 
@@ -167,7 +212,9 @@ emmo:MicroLitrePerMinute rdf:type owl:Class .
                                                              owl:onProperty emmo:EMMO_bed1d005_b04e_4a90_94cf_02bc678a8569 ;
                                                              owl:someValuesFrom emmo:MicroMetre
                                                            ] ;
+                                           rdfs:label "CoatingWetFilmThickness"@en ;
                                            skos:prefLabel "CoatingWetFilmThickness"@en ;
+                                           rdfs:comment "The thickness of the coated film immediately after deposition and before drying, expressed in micrometres."@en ;
                                            emmo:EMMO_967080e5_2f42_4eb2_a3a9_c58143e835f9 "wet film thickness"@en .
 
 
@@ -178,7 +225,9 @@ emmo:MicroLitrePerMinute rdf:type owl:Class .
                                                              owl:onProperty emmo:EMMO_bed1d005_b04e_4a90_94cf_02bc678a8569 ;
                                                              owl:someValuesFrom emmo:MicroLitre
                                                            ] ;
+                                           rdfs:label "CoatingPostEndTotal"@en ;
                                            skos:prefLabel "CoatingPostEndTotal"@en ;
+                                           rdfs:comment "The total volume of coating slurry dispensed by the coating pump after the end point of a slot die coating run, expressed in microlitres."@en ;
                                            emmo:EMMO_967080e5_2f42_4eb2_a3a9_c58143e835f9 "Coating post end total volume"@en .
 
 
@@ -189,7 +238,9 @@ emmo:MicroLitrePerMinute rdf:type owl:Class .
                                                              owl:onProperty emmo:EMMO_bed1d005_b04e_4a90_94cf_02bc678a8569 ;
                                                              owl:someValuesFrom emmo:MilliMetre
                                                            ] ;
+                                           rdfs:label "CoatingStartPosition"@en ;
                                            skos:prefLabel "CoatingStartPosition"@en ;
+                                           rdfs:comment "The position along the substrate at which coating starts, measured from the coater's reference position and expressed in millimetres."@en ;
                                            emmo:EMMO_967080e5_2f42_4eb2_a3a9_c58143e835f9 "Starting position of coating"@en .
 
 
