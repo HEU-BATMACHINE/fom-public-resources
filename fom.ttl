@@ -42,7 +42,8 @@
 emmo:MicroLitrePerMinute rdf:type owl:Class ;
                          rdfs:label "MicroLitrePerMinute"@en ;
                          skos:prefLabel "MicroLitrePerMinute"@en ;
-                         rdfs:comment "A derived unit of volumetric flow rate equal to one microlitre (1e-9 cubic metre) per minute."@en .
+                         rdfs:comment "A derived unit of volumetric flow rate equal to one microlitre (1e-9 cubic metre) per minute."@en ;
+                         emmo:EMMO_967080e5_2f42_4eb2_a3a9_c58143e835f9 "Microlitre per minute"@en .
 
 
 ###  https://w3id.org/fom/public/ontology#fom_1e508cee_09a1_53cd_81e0_a53df4ed4e9c
@@ -76,7 +77,8 @@ emmo:MicroLitrePerMinute rdf:type owl:Class ;
                                            rdfs:subClassOf emmo:EMMO_ba882f34_0d71_4e4f_9d92_0c076c633a2c ;
                                            rdfs:label "CoatingNumberOfStripes"@en ;
                                            skos:prefLabel "CoatingNumberOfStripes"@en ;
-                                           rdfs:comment "The number of separate stripes coated in parallel onto the substrate in a single slot die coating run."@en .
+                                           rdfs:comment "The number of separate stripes coated in parallel onto the substrate in a single slot die coating run."@en ;
+                                           emmo:EMMO_967080e5_2f42_4eb2_a3a9_c58143e835f9 "Number of coated stripes"@en .
 
 
 ###  https://w3id.org/fom/public/ontology#fom_484cd3c8_8a6d_5633_a748_d42ee11bd0e2
